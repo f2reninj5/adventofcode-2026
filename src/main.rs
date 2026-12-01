@@ -19,6 +19,7 @@ pub fn run(
 
 fn main() -> Result<()> {
     run(1, 1, days::day01_1::solve)?;
+    run(1, 2, days::day01_2::solve)?;
 
     Ok(())
 }
