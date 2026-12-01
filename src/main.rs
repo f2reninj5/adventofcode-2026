@@ -1,0 +1,24 @@
+mod days;
+
+use anyhow::Result;
+
+pub fn run(
+    day: u32,
+    part: u32,
+    solver: fn(&str) -> Result<String>,
+) -> Result<()> {
+    let path = format!("inputs/day{day:02}.txt");
+    let input = std::fs::read_to_string(path)?;
+
+    let result = solver(&input)?;
+
+    println!("{day:02}_{part}: {result}");
+
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    run(1, 1, days::day01_1::solve)?;
+
+    Ok(())
+}
