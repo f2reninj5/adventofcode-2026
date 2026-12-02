@@ -7,7 +7,12 @@ pub fn solve(input: &str) -> anyhow::Result<String> {
     let mut sorted_pairs: Vec<_> = counts.iter().collect();
     sorted_pairs.sort_by(|(_, v1), (_, v2)| v1.cmp(v2));
 
-    let solution: usize = sorted_pairs.into_iter().rev().take(3).map(|(k, _)| k).product();
+    let solution: usize = sorted_pairs
+        .into_iter()
+        .rev()
+        .take(3)
+        .map(|(k, _)| k)
+        .product();
 
     Ok(solution.to_string())
 }
