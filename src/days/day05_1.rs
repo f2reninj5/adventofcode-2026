@@ -1,6 +1,6 @@
 use crate::days::day05_1::Operation::Backspace;
-use itertools::Itertools;
 use radix_fmt::radix;
+use std::collections::HashSet;
 
 trait FancyMicrowave {
     fn append(self, n: u32) -> u32;
@@ -104,12 +104,19 @@ pub fn solve(input: &str) -> anyhow::Result<String> {
         .map(parse_button)
         .collect::<Vec<_>>();
 
-    let sequences = (0..=3).flat_map(|k| {
-        std::iter::repeat(operations.iter())
-            .take(k)
-            .multi_cartesian_product()
-    });
-    let results = sequences.map(|s| s.iter().fold(0, |a, o| execute(a, **o)));
+    let mut results: HashSet<u32> = HashSet::from([0]);
 
-    Ok(results.unique().sum::<u32>().to_string())
+    for _ in 0..3 {
+        let mut additions: HashSet<u32> = HashSet::new();
+
+        for i in results.iter() {
+            for operation in &operations {
+                additions.insert(execute(*i, *operation));
+            }
+        }
+
+        results.extend(&additions);
+    }
+
+    Ok(results.iter().sum::<u32>().to_string())
 }
