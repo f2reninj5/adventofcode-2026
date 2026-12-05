@@ -13,7 +13,7 @@ pub fn solve(input: &str) -> anyhow::Result<String> {
             continue;
         }
 
-        'lengths: for l in 2..=line.len() {
+        'lengths: for l in counts.len()..=line.len() {
             let chunks: Vec<Vec<char>> = line
                 .chars()
                 .chunks(l)
