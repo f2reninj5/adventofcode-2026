@@ -23,6 +23,7 @@ fn main() -> Result<()> {
     run(4, 1, days::day04_1::solve)?;
     run(4, 2, days::day04_2::solve)?;
     run(5, 1, days::day05_1::solve)?;
+    run(5, 2, days::day05_2::solve)?;
 
     Ok(())
 }
