@@ -36,6 +36,7 @@ pub fn solve(input: &str) -> anyhow::Result<String> {
 
     let corners = g.iter().filter(|(_, v)| v.len() == 2).map(|(u, _)| *u);
     let [d_1, d_2, d_3]: [_; 3] = corners
+        .take(3)
         .map(dijkstra)
         .collect::<Vec<_>>()
         .try_into()
