@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, VecDeque};
 
 pub fn solve(input: &str) -> anyhow::Result<String> {
     let lines = input.trim().lines().map(|l| {
@@ -18,28 +18,35 @@ pub fn solve(input: &str) -> anyhow::Result<String> {
         }
     }
 
-    let start = *g.iter().min_by_key(|(_, v)| v.len()).unwrap().0;
-    let mut visited: HashSet<u32> = HashSet::new();
-    let mut queue: VecDeque<u32> = VecDeque::from([start]);
-    let mut queue_history: Vec<u32> = Vec::from([start]);
+    let dijkstra = |start: u32| -> HashMap<u32, usize> {
+        let mut d: HashMap<u32, usize> = HashMap::from([(start, 0)]);
+        let mut queue: VecDeque<u32> = VecDeque::from([start]);
 
-    while let Some(u) = queue.pop_front() {
-        let next = g[&u]
-            .iter()
-            .filter(|v| !visited.contains(v))
-            .min_by_key(|v| g[v].iter().filter(|w| !visited.contains(w)).count());
-
-        match next {
-            None => {
-                return Ok(u.to_string());
-            }
-            Some(next) => {
-                queue.push_back(*next);
-                queue_history.push(*next);
-                visited.insert(u);
+        while let Some(u) = queue.pop_front() {
+            for v in &g[&u] {
+                if !d.contains_key(v) {
+                    d.insert(*v, d[&u] + 1);
+                    queue.push_back(*v);
+                }
             }
         }
-    }
 
-    panic!("No solution found");
+        d
+    };
+
+    let corners = g.iter().filter(|(_, v)| v.len() == 2).map(|(u, _)| *u);
+    let [d_1, d_2, d_3]: [_; 3] = corners
+        .map(dijkstra)
+        .collect::<Vec<_>>()
+        .try_into()
+        .unwrap();
+    let middle = *d_1
+        .iter()
+        .filter(|(v, d)| d_2[*v] == **d)
+        .filter(|(v, d)| d_3[*v] == **d)
+        .max_by_key(|(_, d)| **d)
+        .unwrap()
+        .0;
+
+    Ok(middle.to_string())
 }
