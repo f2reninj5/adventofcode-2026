@@ -10,3 +10,4 @@ pub(crate) mod day05_1;
 pub(crate) mod day05_2;
 pub(crate) mod day06_1;
 pub(crate) mod day06_2;
+pub(crate) mod day07_1;
