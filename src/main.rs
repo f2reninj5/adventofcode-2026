@@ -28,8 +28,9 @@ fn main() -> Result<()> {
     // run(6, 2, days::day06_2::solve)?;
     // run(7, 1, days::day07_1::solve)?;
     // run(7, 2, days::day07_2::solve)?;
-    run(8, 1, days::day08_1::solve)?;
-    run(8, 2, days::day08_2::solve)?;
+    // run(8, 1, days::day08_1::solve)?;
+    // run(8, 2, days::day08_2::solve)?;
+    run(9, 1, days::day09_1::solve)?;
 
     Ok(())
 }
