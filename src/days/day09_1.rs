@@ -1,14 +1,4 @@
 use grid::Grid;
-use std::fmt::Display;
-
-fn print_grid<T: Display>(grid: &Grid<T>) {
-    for row in grid.iter_rows() {
-        for cell in row {
-            print!("{cell}");
-        }
-        println!();
-    }
-}
 
 #[derive(PartialEq, Eq, Copy, Clone)]
 enum Connects {
@@ -116,8 +106,6 @@ pub fn solve(input: &str) -> anyhow::Result<String> {
             break;
         }
     }
-
-    print_grid(&board);
 
     let time = board
         .indexed_iter()
