@@ -11,14 +11,9 @@ fn step_to_index(start_length: u64, step: u64) -> u64 {
 }
 
 fn index_to_step_and_position(start_length: u64, index: u64) -> Option<(u64, u64)> {
-    let step = index_to_steps(start_length, index);
-    match step {
-        None => None,
-        Some(step) => {
-            let position = index - step_to_index(start_length, step) - 1;
-            Some((step, position))
-        }
-    }
+    let step = index_to_steps(start_length, index)?;
+    let position = index - step_to_index(start_length, step) - 1;
+    Some((step, position))
 }
 
 fn step_and_position_to_source_index(step: u64, position: u64) -> u64 {
